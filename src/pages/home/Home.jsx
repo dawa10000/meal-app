@@ -1,34 +1,90 @@
-import MealCategories from "../meals/MealCategories";
+// import { useEffect, useMemo, useState } from "react";
+// import { Input } from "../../components/ui/input";
+// import { Button } from "../../components/ui/button";
+
+// export default function Home() {
+//   const [count, setCount] = useState(1);
+
+//   const [a, setA] = useState(1);
+
+//   const [m, setM] = useState(1);
+
+//   const func = () => {
+//     for (let i = 0; i < 1000000000; i++) {}
+//     return a * 2;
+//   };
+
+//   // const m = useMemo(() => {
+//   //   console.log('hello');
+//   //   return func()
+//   // }, [a]);
+
+//   useEffect(() => {
+//     setM(func());
+//   }, [a]);
+
+//   return (
+//     <div className="max-w-sm">
+//       <h1>{m}</h1>
+//       <Button onClick={() => setA(a + 1)}>A Value Change</Button>
+
+//       <Input placeholder="Search" />
+
+//       <h1>{count}</h1>
+//       <Button onClick={() => setCount(count + 1)}>Increment</Button>
+//     </div>
+//   );
+// }
+
+// import { useMemo, useState } from "react";
+// import { Input } from "../../components/ui/input";
+// import { Button } from "../../components/ui/button";
+
+// export default function Home() {
+//   const [count, setCount] = useState(1);
+
+//   const [a, setA] = useState(1);
+
+//   const func = () => {
+//     for (let i = 0; i < 1000000000; i++) {}
+//     return a * 2;
+//   };
+
+//   const m = useMemo(() => {
+//     console.log("hello");
+//     return func();
+//   }, [a]);
+
+//   return (
+//     <div className="max-w-sm">
+//       <h1>{m}</h1>
+//       <Button onClick={() => setA(a + 1)}>A Value Change</Button>
+
+//       <Input placeholder="Search" />
+
+//       <h1>{count}</h1>
+//       <Button onClick={() => setCount(count + 1)}>Increment</Button>
+//     </div>
+//   );
+// }
+
+
+import { memo, useMemo, useState } from "react";
+import { Input } from "../../components/ui/input";
+import { Button } from "../../components/ui/button";
+import ChildComponent from "./ChildComponent";
 
 export default function Home() {
+  const [count, setCount] = useState(1);
 
   return (
-    <div>
+    <div className="max-w-sm">
+      {/* 
+      <Input placeholder="Search" /> */}
 
-
-
-      <div className='flex items-center text-center max-lg:justify-center max-lg:flex-wrap'>
-        <img src="https://www.themealdb.com/images/meal-icon.png" alt="" />
-        <div className='space-y-3'>
-          <h1 className='font-bold text-3xl'>Welcome to TheMealDB</h1>
-          <p>Welcome to TheMealDB: An open, crowd-sourced database of recipes from around the world.
-            We offer a free recipe API for anyone wanting to use it, with additional premium features if required.</p>
-        </div>
-
-        <img src="https://www.themealdb.com/images/meal-icon.png" alt="" />
-
-
-      </div>
-
-
-      <MealCategories />
-
-
-
-
-
-
-
+      <h1>{count}</h1>
+      <Button onClick={() => setCount(count + 1)}>Increment</Button>
+      <ChildComponent />
     </div>
-  )
+  );
 }
